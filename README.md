@@ -28,7 +28,7 @@ entities:
 ```
 
 ## Screenshots
-
+<img width="548" height="382" alt="Screenshot_2026-12-09_22-00-26" src="https://github.com/user-attachments/assets/8d0adc85-0708-4710-9f87-7aea158f851d" />
 
 ## Disclosure
 Claude was heavily used to assist the development of the subject code.
