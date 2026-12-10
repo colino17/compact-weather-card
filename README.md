@@ -10,21 +10,26 @@ A custom weather card for [Home Assistant](https://www.home-assistant.io/).
 All settings can be configured via the UI, or via YAML. An example of the latter is below:
 
 ```yaml
-type: custom:complex-climate-card
-# TITLE IS OPTIONAL
-title: Climate
+type: custom:compact-weather-card
+# PROVIDE MAIN WEATHER ENTITY
+entity: weather.forecast_home
+name: Home
+show_name: true
+# PROVIDE EXTRA SENSOR ENTITIES
+temperature: sensor.outside_temperature
+feels_like: sensor.perceived_outside_temperature
+precipitation: sensor.outside_precipitation
+# CHOOSE "both", "daily", "hourly" OR "none"
+forecast: both
+default_forecast: daily
+# CHOOSE "strip" OR "list"
+forecast_layout: strip
+forecast_days: 6
+forecast_hours: 6
+show_humidity: true
+show_wind: true
 # CHOOSE EITHER "bright" (DEFAULT) OR "soft" THEMING FOR PILLS
 pill_style: bright
-# PROVIDE CLIMATE ENTITIES
-entities:
-  - entity: climate.downstairs
-    name: Downstairs
-  - entity: climate.upstairs
-    name: Living Room
-    # HVAC MODES TO DISPLAY (DEFAULTS TO ALL)
-    hvac_modes: [off, heat, cool, dry]
-    # HIDE OR SHOW FAN MODES (DEFAULTS TO TRUE)
-    show_fan: false
 ```
 
 ## Screenshots
