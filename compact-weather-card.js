@@ -4,7 +4,7 @@
  * precipitation sensors, plus a daily / hourly forecast (strip or list).
  * Single file, no build step, no dependencies.
  */
-const CARD_VERSION = '1.0.0';
+const CARD_VERSION = '1.0.1';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const num = (v) => (v === null || v === undefined || v === '' || Number.isNaN(Number(v)) ? null : Number(v));
@@ -43,7 +43,7 @@ const icon = (key) => `<svg class="wi" viewBox="0 0 64 64"><use href="#i-${cond(
 
 const STYLE = `
 :host{display:block}
-ha-card{overflow:hidden;container-type:inline-size;background:var(--ha-card-background,var(--card-background-color,transparent));color:var(--primary-text-color)}
+ha-card{overflow:hidden;container-type:inline-size;background:var(--ha-card-background,var(--card-background-color,transparent));color:var(--primary-text-color);line-height:1.4}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
 svg.wi{display:block;overflow:visible}
 .main{display:grid;grid-template-columns:48px minmax(0,1fr) auto;grid-template-areas:"bd name tmp" "bd pill tmp";column-gap:10px;row-gap:3px;align-items:center;padding:9px 12px;cursor:pointer}
@@ -55,9 +55,9 @@ svg.wi{display:block;overflow:visible}
 .bright .pill{background:var(--c);color:#111;font-weight:600}
 .tmp{grid-area:tmp;align-self:center;font-size:30px;font-weight:700;line-height:1;letter-spacing:-.5px}
 .stats{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 10px}
-.st{flex:1 1 70px;background:var(--secondary-background-color,rgba(127,127,127,.15));border-radius:12px;padding:5px 10px;cursor:pointer}
-.st small{display:block;color:var(--secondary-text-color);font-size:10px;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
-.st b{display:block;font-size:14px;font-weight:500;white-space:nowrap}
+.st{flex:1 1 70px;background:var(--secondary-background-color,rgba(127,127,127,.15));border-radius:12px;padding:4px 10px;cursor:pointer}
+.st small{display:block;color:var(--secondary-text-color);font-size:10px;line-height:12px;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+.st b{display:block;font-size:14px;line-height:18px;font-weight:500;white-space:nowrap}
 .fh{display:flex;align-items:center;justify-content:space-between;padding:8px 12px 4px;border-top:1px solid var(--divider-color)}
 .fh small{color:var(--secondary-text-color);font-size:10px;text-transform:uppercase;letter-spacing:.04em}
 .tabs{display:flex;gap:4px}
@@ -84,6 +84,8 @@ svg.wi{display:block;overflow:visible}
  .main{grid-template-columns:44px minmax(0,1fr) auto;column-gap:8px;padding:9px 10px}
  .bd{width:44px;height:44px}.bd svg{width:44px;height:44px}.tmp{font-size:26px}
  .stats{padding:0 10px 10px;display:grid;grid-template-columns:1fr 1fr}
+ .stats[data-n="3"]{grid-template-columns:repeat(3,1fr)}
+ .stats[data-n="1"]{grid-template-columns:1fr}
  .fh{padding:8px 10px 4px}
  .lr{grid-template-columns:40px 24px 30px 30px 1fr 30px;gap:6px}
 }
@@ -255,7 +257,7 @@ class CompactWeatherCard extends HTMLElement {
       <div class="main ${noName ? 'noname' : ''}" data-more="${esc(c.entity)}"><div class="bd">${icon(w.state)}</div>
         ${noName ? '' : `<div class="name">${esc(name)}</div>`}<div class="pill">${esc(label)}</div>
         <div class="tmp" data-more="${esc(tempEntity)}">${temp === null ? '—' : temp.toFixed(1) + '°'}</div></div>
-      ${stats.length ? `<div class="stats">${stats.map(([l, v, id]) => `<div class="st" data-more="${esc(id)}"><small>${l}</small><b>${esc(v)}</b></div>`).join('')}</div>` : ''}
+      ${stats.length ? `<div class="stats" data-n="${stats.length}">${stats.map(([l, v, id]) => `<div class="st" data-more="${esc(id)}"><small>${l}</small><b>${esc(v)}</b></div>`).join('')}</div>` : ''}
       ${c.forecast === 'none' ? '' : this._forecast(this._types())}
     </ha-card>`;
   }
